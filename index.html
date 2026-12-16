@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150A12">
+<meta name="robots" content="noindex,nofollow">
+<title>Happy Birthday, Naima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<div id="petals" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ============ LOCK / INTRO ============ -->
+<div id="lock" role="dialog" aria-label="Birthday gift">
+  <div class="lock-in">
+    <p class="eyebrow">A LITTLE SOMETHING IS WAITING FOR YOU</p>
+    <h1 class="script lock-title">For Naima</h1>
+    <p class="lock-sub" id="lockSub">Opens at midnight on the 21st of December</p>
+    <div id="cd" class="cd">
+      <div><b id="cdD">0</b><span>DAYS</span></div>
+      <div><b id="cdH">0</b><span>HOURS</span></div>
+      <div><b id="cdM">0</b><span>MIN</span></div>
+      <div><b id="cdS">0</b><span>SEC</span></div>
+    </div>
+    <button class="btn big" id="openBtn" hidden>Open your gift &#127873;</button>
+    <p class="tiny" id="previewNote" hidden>Preview mode</p>
+  </div>
+</div>
+
+<main id="app">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="hero">
+  <p class="eyebrow">21 DECEMBER</p>
+  <h1 class="script hb">Happy Birthday</h1>
+  <div class="name-rot script" id="nameRot">Naima</div>
+  <div class="big20" aria-label="20">20</div>
+  <p class="queen script">Our Slay Queen</p>
+  <p class="scrollhint">scroll down &#8595;</p>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>SLAY QUEEN &#10022; MAIN CHARACTER &#10022; SHADES ON &#10022; HALA MADRID &#10022; COKE ALWAYS &#10022; PARADISE BLOSSOMS &#10022; 20 AND ICONIC &#10022; </span>
+    <span>SLAY QUEEN &#10022; MAIN CHARACTER &#10022; SHADES ON &#10022; HALA MADRID &#10022; COKE ALWAYS &#10022; PARADISE BLOSSOMS &#10022; 20 AND ICONIC &#10022; </span>
+  </div>
+</div>
+
+<!-- ============ MEMORY TREE ============ -->
+<section id="tree" class="sec reveal">
+  <h2 class="script">Naima's Memory Tree</h2>
+  <p class="sub">Every leaf is a memory. Tap one.</p>
+  <svg id="treeSvg" viewBox="0 0 400 400" role="group" aria-label="Tree of photos"></svg>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="videos" class="sec reveal">
+  <h2 class="script">More of Naima's Memories</h2>
+  <p class="sub">Tap a clip to play it</p>
+  <div id="vgrid" class="vgrid"></div>
+</section>
+
+<!-- ============ CAKE ============ -->
+<section id="cake" class="sec reveal center">
+  <h2 class="script">Make a Wish</h2>
+  <p class="sub">Tap the cake to blow out the candles</p>
+  <svg id="cakeSvg" viewBox="0 0 260 250" role="img" aria-label="Birthday cake with two candles">
+    <ellipse cx="130" cy="228" rx="118" ry="14" fill="#F2D29B"/>
+    <rect x="30" y="170" width="200" height="55" rx="10" fill="#C9A7E0"/>
+    <rect x="55" y="120" width="150" height="55" rx="10" fill="#E8A7B8"/>
+    <rect x="80" y="76" width="100" height="48" rx="10" fill="#FFF4E8"/>
+    <path d="M80 100 q12 14 25 0 q12 14 25 0 q12 14 25 0 q12 14 25 0" fill="none" stroke="#E8A7B8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M55 146 q15 16 30 0 q15 16 30 0 q15 16 30 0 q15 16 30 0" fill="none" stroke="#FFF4E8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="106" y="42" width="9" height="36" rx="3" fill="#F2D29B"/>
+    <rect x="145" y="42" width="9" height="36" rx="3" fill="#F2D29B"/>
+    <ellipse class="flame" cx="110.5" cy="32" rx="6" ry="11" fill="#FFB547"/>
+    <ellipse class="flame" cx="149.5" cy="32" rx="6" ry="11" fill="#FFB547" style="animation-delay:.2s"/>
+  </svg>
+  <div id="wish" class="script" aria-live="polite"></div>
+  <button class="btn" id="blowBtn">Blow the candles</button>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section id="games" class="sec">
+  <div class="reveal">
+    <h2 class="script">Game Time</h2>
+    <p class="sub">Four little games, made for the Queen</p>
+  </div>
+
+  <article class="game reveal" id="g-match">
+    <h3>1 &middot; Memory Match</h3>
+    <p class="gsub">Find the matching photos.</p>
+    <div id="matchGrid" class="match-grid"></div>
+    <div class="gstat" id="matchStat">Moves: 0</div>
+    <button class="btn small" id="matchReset">Shuffle again</button>
+  </article>
+
+  <article class="game reveal" id="g-quiz">
+    <h3>2 &middot; How well do you know Naima?</h3>
+    <div id="quiz" class="quiz"></div>
+  </article>
+
+  <article class="game reveal" id="g-catch">
+    <h3>3 &middot; Catch the Coke</h3>
+    <p class="gsub">Slide the basket. Catch the snacks and drinks. Dodge the pepper. 30 seconds.</p>
+    <div class="catch-wrap">
+      <canvas id="catchCv"></canvas>
+      <div class="catch-ov" id="catchOv">
+        <p id="catchMsg" class="catch-msg">Ready?</p>
+        <button class="btn" id="catchGo">Start</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="game reveal" id="g-puzzle">
+    <h3>4 &middot; Photo Puzzle</h3>
+    <p class="gsub">Slide the pieces to rebuild the photo.</p>
+    <div class="pz-wrap">
+      <div id="pz" class="pz"></div>
+      <div class="pz-hint" id="pzHint" hidden></div>
+    </div>
+    <div class="gstat" id="pzStat">Moves: 0</div>
+    <div class="row">
+      <button class="btn small" id="pzPeek">Peek at the photo</button>
+      <button class="btn small" id="pzShuffle">Shuffle</button>
+    </div>
+  </article>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter" class="sec reveal">
+  <h2 class="script">A Little Letter</h2>
+  <p class="sub">Tap the letter to show it all at once</p>
+  <div class="paper" id="paper"><span id="typed"></span><span class="caret" id="caret"></span></div>
+</section>
+
+<!-- ============ BRAND SHOUTOUT ============ -->
+<section id="brand" class="sec reveal center">
+  <div class="brand-card">
+    <div class="brand-flower" aria-hidden="true">&#127800;</div>
+    <p class="eyebrow">A BUSINESS OWNER AT 20</p>
+    <h3 class="script brand-name">Paradise Blossoms</h3>
+    <p class="brand-line">Founder, Naima. Building her own thing, her own way.</p>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale" class="sec reveal center">
+  <h2 class="script">One last thing...</h2>
+  <p class="sub">Tap for the finale</p>
+  <button class="btn big" id="fireBtn">&#10024; Celebrate &#10024;</button>
+  <div class="final-msg script" id="finalMsg" aria-live="polite"></div>
+  <p class="foot">Made for Naima &middot; 21 December 2026</p>
+</section>
+
+</main>
+
+<!-- music button (floating) -->
+<button id="musicBtn" aria-label="Play or pause music" title="Music">&#9835;</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- lightbox for photos + videos -->
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Memory viewer">
+  <div class="lb-bg" id="lbBg"></div>
+  <button class="lb-x" id="lbX" aria-label="Close">&#10005;</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <button class="lb-nav next" id="lbNext" aria-label="Next">&#8250;</button>
+  <figure class="lb-fig">
+    <div class="lb-media" id="lbMedia"></div>
+    <figcaption id="lbCap"></figcaption>
+    <div class="lb-count" id="lbCount"></div>
+  </figure>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/music.js"></script>
+<script src="js/app.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
