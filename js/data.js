@@ -51,14 +51,14 @@ window.SITE = {
   /* The 8 videos (files live in the videos/ folder: v1.mp4 ... v8.mp4).
      Type a caption between the quotes for each one. */
   videos: [
-    { file: "v1.mp4", caption: "" },   /* 59 sec */
-    { file: "v2.mp4", caption: "" },   /* 21 sec */
-    { file: "v3.mp4", caption: "" },   /* 10 sec */
-    { file: "v4.mp4", caption: "" },   /*  4 sec */
-    { file: "v5.mp4", caption: "" },   /* 10 sec */
-    { file: "v6.mp4", caption: "" },   /*  5 sec */
-    { file: "v7.mp4", caption: "" },   /* 10 sec */
-    { file: "v8.mp4", caption: "" }    /* 11 sec */
+    { file: "v1.mp4", caption: "Moments in motion." },
+    { file: "v2.mp4", caption: "Main character, on camera." },
+    { file: "v3.mp4", caption: "Caught in the moment." },
+    { file: "v4.mp4", caption: "Blink and you could miss the slay." },
+    { file: "v5.mp4", caption: "Pure good energy." },
+    { file: "v6.mp4", caption: "Short clip, big vibe." },
+    { file: "v7.mp4", caption: "Effortless, as always." },
+    { file: "v8.mp4", caption: "Naima, in motion." }
   ],
 
   /* Photos used for the Memory Match game (6 pairs) */
